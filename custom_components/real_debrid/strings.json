@@ -3,12 +3,12 @@
     "step": {
       "user": {
         "title": "Real-Debrid",
-        "description": "Get your private API token at https://real-debrid.com/apitoken (sign in first) and paste it here.",
+        "description": "Get your private API token at {url} (sign in first) and paste it here.",
         "data": { "api_token": "Private API token" }
       },
       "reauth_confirm": {
         "title": "Real-Debrid token rejected",
-        "description": "Real-Debrid no longer accepts the saved API token. Paste the current one from https://real-debrid.com/apitoken.",
+        "description": "Real-Debrid no longer accepts the saved API token. Paste the current one from {url}.",
         "data": { "api_token": "Private API token" }
       }
     },

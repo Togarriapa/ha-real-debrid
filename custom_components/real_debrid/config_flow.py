@@ -48,7 +48,10 @@ class RealDebridConfigFlow(ConfigFlow, domain=DOMAIN):
                 return self.async_create_entry(
                     title=user["username"], data={CONF_API_TOKEN: user_input[CONF_API_TOKEN].strip()}
                 )
-        return self.async_show_form(step_id="user", data_schema=SCHEMA, errors=errors)
+        return self.async_show_form(
+            step_id="user", data_schema=SCHEMA, errors=errors,
+            description_placeholders={"url": "https://real-debrid.com/apitoken"},
+        )
 
     async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
         return await self.async_step_reauth_confirm()
@@ -67,4 +70,7 @@ class RealDebridConfigFlow(ConfigFlow, domain=DOMAIN):
                 return self.async_update_reload_and_abort(
                     self._get_reauth_entry(), data={CONF_API_TOKEN: user_input[CONF_API_TOKEN].strip()}
                 )
-        return self.async_show_form(step_id="reauth_confirm", data_schema=SCHEMA, errors=errors)
+        return self.async_show_form(
+            step_id="reauth_confirm", data_schema=SCHEMA, errors=errors,
+            description_placeholders={"url": "https://real-debrid.com/apitoken"},
+        )
