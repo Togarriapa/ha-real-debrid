@@ -74,3 +74,20 @@ class RealDebridConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="reauth_confirm", data_schema=SCHEMA, errors=errors,
             description_placeholders={"url": "https://real-debrid.com/apitoken"},
         )
+
+    async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            error, user = await self._check(user_input[CONF_API_TOKEN])
+            if error:
+                errors["base"] = error
+            else:
+                await self.async_set_unique_id(str(user["id"]))
+                self._abort_if_unique_id_mismatch(reason="wrong_account")
+                return self.async_update_reload_and_abort(
+                    self._get_reconfigure_entry(), data={CONF_API_TOKEN: user_input[CONF_API_TOKEN].strip()}
+                )
+        return self.async_show_form(
+            step_id="reconfigure", data_schema=SCHEMA, errors=errors,
+            description_placeholders={"url": "https://real-debrid.com/apitoken"},
+        )

@@ -24,3 +24,63 @@ unrestrict_link:
       selector:
         config_entry:
           integration: real_debrid
+check_link:
+  fields:
+    link:
+      required: true
+      example: "https://example.com/file"
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: real_debrid
+unrestrict_folder:
+  fields:
+    link:
+      required: true
+      example: "https://example.com/folder/abc"
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: real_debrid
+select_files:
+  fields:
+    torrent_id:
+      required: true
+      example: "ABCDEFGHIJKLM"
+      selector:
+        text:
+    file_ids:
+      default: all
+      example: "all"
+      selector:
+        object:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: real_debrid
+delete_torrent:
+  fields:
+    torrent_id:
+      required: true
+      example: "ABCDEFGHIJKLM"
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: real_debrid
+delete_download:
+  fields:
+    download_id:
+      required: true
+      example: "ABCDEFGHIJKLM"
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: real_debrid

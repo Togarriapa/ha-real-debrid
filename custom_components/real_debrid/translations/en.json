@@ -4,12 +4,23 @@
       "user": {
         "title": "Real-Debrid",
         "description": "Get your private API token at {url} (sign in first) and paste it here.",
-        "data": { "api_token": "Private API token" }
+        "data": {
+          "api_token": "Private API token"
+        }
       },
       "reauth_confirm": {
         "title": "Real-Debrid token rejected",
         "description": "Real-Debrid no longer accepts the saved API token. Paste the current one from {url}.",
-        "data": { "api_token": "Private API token" }
+        "data": {
+          "api_token": "Private API token"
+        }
+      },
+      "reconfigure": {
+        "title": "Real-Debrid",
+        "description": "Paste a new private API token from {url}.",
+        "data": {
+          "api_token": "Private API token"
+        }
       }
     },
     "error": {
@@ -19,46 +30,176 @@
     "abort": {
       "already_configured": "This Real-Debrid account is already set up.",
       "wrong_account": "That token belongs to a different Real-Debrid account.",
-      "reauth_successful": "Token updated."
+      "reauth_successful": "Token updated.",
+      "reconfigure_successful": "Token updated."
     }
   },
   "entity": {
     "binary_sensor": {
-      "premium": { "name": "Premium" }
+      "premium": {
+        "name": "Premium"
+      },
+      "premium_expiring_soon": {
+        "name": "Premium expiring soon"
+      }
     },
     "sensor": {
-      "premium_expiration": { "name": "Premium expiration" },
-      "premium_days_left": { "name": "Premium days left" },
-      "fidelity_points": { "name": "Fidelity points" },
-      "active_torrents": { "name": "Active torrents" }
+      "premium_expiration": {
+        "name": "Premium expiration"
+      },
+      "premium_days_left": {
+        "name": "Premium days left"
+      },
+      "fidelity_points": {
+        "name": "Fidelity points"
+      },
+      "active_torrents": {
+        "name": "Active torrents"
+      },
+      "traffic_used_today": {
+        "name": "Traffic used today"
+      },
+      "hosters_down": {
+        "name": "Hosters down"
+      },
+      "downloads_today": {
+        "name": "Downloads today"
+      },
+      "traffic_left": {
+        "name": "Traffic left {host}"
+      }
     },
     "button": {
-      "convert_points": { "name": "Convert points" }
+      "convert_points": {
+        "name": "Convert points"
+      }
     },
     "event": {
       "torrent": {
         "name": "Torrent",
-        "state_attributes": { "event_type": { "state": { "finished": "Finished", "failed": "Failed" } } }
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "finished": "Finished",
+              "failed": "Failed"
+            }
+          }
+        }
       }
     }
   },
   "services": {
     "add_magnet": {
       "name": "Add magnet",
-      "description": "Add a magnet link to Real-Debrid. Returns the torrent id and uri.",
+      "description": "Add a magnet link to Real-Debrid. Returns the torrent id and uri. If selecting the files fails, the error names the torrent id.",
       "fields": {
-        "magnet": { "name": "Magnet link", "description": "The magnet link." },
-        "select_all": { "name": "Select all files", "description": "Select all files so the download starts." },
-        "config_entry_id": { "name": "Account", "description": "Which Real-Debrid account. Optional when only one is set up." }
+        "magnet": {
+          "name": "Magnet link",
+          "description": "The magnet link."
+        },
+        "select_all": {
+          "name": "Select all files",
+          "description": "Select all files so the download starts."
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Real-Debrid account. Optional when only one is set up."
+        }
       }
     },
     "unrestrict_link": {
       "name": "Unrestrict link",
       "description": "Turn a hoster link into a direct download link.",
       "fields": {
-        "link": { "name": "Link", "description": "The hoster link." },
-        "config_entry_id": { "name": "Account", "description": "Which Real-Debrid account. Optional when only one is set up." }
+        "link": {
+          "name": "Link",
+          "description": "The hoster link."
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Real-Debrid account. Optional when only one is set up."
+        }
       }
+    },
+    "check_link": {
+      "name": "Check link",
+      "description": "Check whether a hoster link is downloadable. Returns Real-Debrid's answer.",
+      "fields": {
+        "link": {
+          "name": "Link",
+          "description": "The hoster link."
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Real-Debrid account. Optional when only one is set up."
+        }
+      }
+    },
+    "unrestrict_folder": {
+      "name": "Unrestrict folder",
+      "description": "Turn a hoster folder link into its file links. Returns {links: [...]}.",
+      "fields": {
+        "link": {
+          "name": "Link",
+          "description": "The hoster folder link."
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Real-Debrid account. Optional when only one is set up."
+        }
+      }
+    },
+    "select_files": {
+      "name": "Select files",
+      "description": "Choose which files of a torrent to download. Starts it if it was waiting for a selection.",
+      "fields": {
+        "torrent_id": {
+          "name": "Torrent id",
+          "description": "The torrent id."
+        },
+        "file_ids": {
+          "name": "File ids",
+          "description": "\"all\" or a list of file ids, for example [1, 3]."
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Real-Debrid account. Optional when only one is set up."
+        }
+      }
+    },
+    "delete_torrent": {
+      "name": "Delete torrent",
+      "description": "Remove a torrent from Real-Debrid. This cannot be undone.",
+      "fields": {
+        "torrent_id": {
+          "name": "Torrent id",
+          "description": "The torrent id."
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Real-Debrid account. Optional when only one is set up."
+        }
+      }
+    },
+    "delete_download": {
+      "name": "Delete download",
+      "description": "Remove a link from the Real-Debrid downloads list. This cannot be undone.",
+      "fields": {
+        "download_id": {
+          "name": "Download id",
+          "description": "The download id."
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Real-Debrid account. Optional when only one is set up."
+        }
+      }
+    }
+  },
+  "issues": {
+    "premium_expiring": {
+      "title": "Real-Debrid premium ends soon",
+      "description": "Premium for {username} ends in about {days} days. Renew it at {url}."
     }
   }
 }

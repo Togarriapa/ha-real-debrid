@@ -1,4 +1,4 @@
-"""Services: add a magnet link and unrestrict a hoster link."""
+"""Services: torrents, links and downloads. Deleting is always an explicit call."""
 
 from __future__ import annotations
 
@@ -13,6 +13,11 @@ from .api import ApiError
 from .const import DOMAIN
 
 CONF_ENTRY = "config_entry_id"
+ITEM_ID = vol.All(cv.string, vol.Match(r"^[A-Za-z0-9_-]+$"))
+FILE_IDS = vol.Any(
+    vol.All(cv.string, vol.Lower, vol.Equal("all")),
+    vol.All(cv.ensure_list, [vol.All(vol.Coerce(int), vol.Range(min=1))]),
+)
 
 
 def _coordinator(hass: HomeAssistant, call: ServiceCall):
@@ -28,6 +33,17 @@ def _coordinator(hass: HomeAssistant, call: ServiceCall):
 
 
 def async_register_services(hass: HomeAssistant) -> None:
+    def api_call(method: str, *fields: str):
+        """A service that calls client.<method>(*call.data[field]) and returns its result."""
+        async def handler(call: ServiceCall):
+            coordinator = _coordinator(hass, call)
+            try:
+                result = await getattr(coordinator.client, method)(*(call.data[f] for f in fields))
+            except ApiError as err:
+                raise HomeAssistantError(str(err)) from err
+            return result, coordinator
+        return handler
+
     async def add_magnet(call: ServiceCall) -> dict:
         coordinator = _coordinator(hass, call)
         try:
@@ -37,23 +53,54 @@ def async_register_services(hass: HomeAssistant) -> None:
         await coordinator.async_request_refresh()
         return result
 
-    async def unrestrict_link(call: ServiceCall) -> dict:
-        try:
-            return await _coordinator(hass, call).client.unrestrict_link(call.data["link"])
-        except ApiError as err:
-            raise HomeAssistantError(str(err)) from err
+    def with_refresh(method: str, *fields: str):
+        inner = api_call(method, *fields)
+
+        async def handler(call: ServiceCall) -> None:
+            _, coordinator = await inner(call)
+            await coordinator.async_request_refresh()
+        return handler
+
+    def with_response(method: str, key: str | None, *fields: str):
+        inner = api_call(method, *fields)
+
+        async def handler(call: ServiceCall) -> dict:
+            result, _ = await inner(call)
+            return {key: result} if key else result
+        return handler
+
+    def schema(fields: dict) -> vol.Schema:
+        return vol.Schema({**fields, vol.Optional(CONF_ENTRY): cv.string})
 
     hass.services.async_register(
         DOMAIN, "add_magnet", add_magnet,
-        schema=vol.Schema({
-            vol.Required("magnet"): cv.string,
-            vol.Optional("select_all", default=True): cv.boolean,
-            vol.Optional(CONF_ENTRY): cv.string,
-        }),
+        schema=schema({vol.Required("magnet"): cv.string, vol.Optional("select_all", default=True): cv.boolean}),
         supports_response=SupportsResponse.OPTIONAL,
     )
     hass.services.async_register(
-        DOMAIN, "unrestrict_link", unrestrict_link,
-        schema=vol.Schema({vol.Required("link"): cv.string, vol.Optional(CONF_ENTRY): cv.string}),
+        DOMAIN, "unrestrict_link", with_response("unrestrict_link", None, "link"),
+        schema=schema({vol.Required("link"): cv.string}),
         supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN, "check_link", with_response("check_link", None, "link"),
+        schema=schema({vol.Required("link"): cv.string}),
+        supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN, "unrestrict_folder", with_response("unrestrict_folder", "links", "link"),
+        schema=schema({vol.Required("link"): cv.string}),
+        supports_response=SupportsResponse.ONLY,
+    )
+    hass.services.async_register(
+        DOMAIN, "select_files", with_refresh("select_files", "torrent_id", "file_ids"),
+        schema=schema({vol.Required("torrent_id"): ITEM_ID, vol.Optional("file_ids", default="all"): FILE_IDS}),
+    )
+    hass.services.async_register(
+        DOMAIN, "delete_torrent", with_refresh("delete_torrent", "torrent_id"),
+        schema=schema({vol.Required("torrent_id"): ITEM_ID}),
+    )
+    hass.services.async_register(
+        DOMAIN, "delete_download", with_refresh("delete_download", "download_id"),
+        schema=schema({vol.Required("download_id"): ITEM_ID}),
     )

@@ -1,0 +1,205 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Real-Debrid",
+        "description": "Obtenha o seu token de API privado em {url} (inicie sessão primeiro) e cole-o aqui.",
+        "data": {
+          "api_token": "Token de API privado"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Token do Real-Debrid rejeitado",
+        "description": "O Real-Debrid já não aceita o token de API guardado. Cole o token atual de {url}.",
+        "data": {
+          "api_token": "Token de API privado"
+        }
+      },
+      "reconfigure": {
+        "title": "Real-Debrid",
+        "description": "Cole um novo token de API privado de {url}.",
+        "data": {
+          "api_token": "Token de API privado"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "O Real-Debrid não aceitou esse token de API.",
+      "cannot_connect": "Não foi possível ligar a api.real-debrid.com."
+    },
+    "abort": {
+      "already_configured": "Esta conta Real-Debrid já está configurada.",
+      "wrong_account": "Esse token pertence a outra conta Real-Debrid.",
+      "reauth_successful": "Token atualizado.",
+      "reconfigure_successful": "Token atualizado."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "premium": {
+        "name": "Premium"
+      },
+      "premium_expiring_soon": {
+        "name": "Premium a expirar em breve"
+      }
+    },
+    "sensor": {
+      "premium_expiration": {
+        "name": "Expiração do premium"
+      },
+      "premium_days_left": {
+        "name": "Dias de premium restantes"
+      },
+      "fidelity_points": {
+        "name": "Pontos de fidelidade"
+      },
+      "active_torrents": {
+        "name": "Torrents ativos"
+      },
+      "traffic_used_today": {
+        "name": "Tráfego usado hoje"
+      },
+      "hosters_down": {
+        "name": "Hosters em baixo"
+      },
+      "downloads_today": {
+        "name": "Transferências de hoje"
+      },
+      "traffic_left": {
+        "name": "Tráfego restante {host}"
+      }
+    },
+    "button": {
+      "convert_points": {
+        "name": "Converter pontos"
+      }
+    },
+    "event": {
+      "torrent": {
+        "name": "Torrent",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "finished": "Concluído",
+              "failed": "Falhou"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "add_magnet": {
+      "name": "Adicionar magnet",
+      "description": "Adiciona uma ligação magnet ao Real-Debrid. Devolve o id e o uri do torrent. Se a seleção de ficheiros falhar, o erro indica o id do torrent.",
+      "fields": {
+        "magnet": {
+          "name": "Ligação magnet",
+          "description": "A ligação magnet."
+        },
+        "select_all": {
+          "name": "Selecionar todos os ficheiros",
+          "description": "Seleciona todos os ficheiros para que a transferência comece."
+        },
+        "config_entry_id": {
+          "name": "Conta",
+          "description": "Que conta Real-Debrid usar. Opcional quando só existe uma."
+        }
+      }
+    },
+    "unrestrict_link": {
+      "name": "Desbloquear ligação",
+      "description": "Transforma uma ligação de um hoster numa ligação de transferência direta.",
+      "fields": {
+        "link": {
+          "name": "Ligação",
+          "description": "A ligação do hoster."
+        },
+        "config_entry_id": {
+          "name": "Conta",
+          "description": "Que conta Real-Debrid usar. Opcional quando só existe uma."
+        }
+      }
+    },
+    "check_link": {
+      "name": "Verificar ligação",
+      "description": "Verifica se uma ligação de um hoster pode ser transferida. Devolve a resposta do Real-Debrid.",
+      "fields": {
+        "link": {
+          "name": "Ligação",
+          "description": "A ligação do hoster."
+        },
+        "config_entry_id": {
+          "name": "Conta",
+          "description": "Que conta Real-Debrid usar. Opcional quando só existe uma."
+        }
+      }
+    },
+    "unrestrict_folder": {
+      "name": "Desbloquear pasta",
+      "description": "Transforma uma ligação de pasta de um hoster nas ligações dos seus ficheiros. Devolve {links: [...]}.",
+      "fields": {
+        "link": {
+          "name": "Ligação",
+          "description": "A ligação da pasta do hoster."
+        },
+        "config_entry_id": {
+          "name": "Conta",
+          "description": "Que conta Real-Debrid usar. Opcional quando só existe uma."
+        }
+      }
+    },
+    "select_files": {
+      "name": "Selecionar ficheiros",
+      "description": "Escolhe que ficheiros de um torrent transferir. Inicia-o se estava à espera de seleção.",
+      "fields": {
+        "torrent_id": {
+          "name": "Id do torrent",
+          "description": "O id do torrent."
+        },
+        "file_ids": {
+          "name": "Ids dos ficheiros",
+          "description": "\"all\" ou uma lista de ids de ficheiros, por exemplo [1, 3]."
+        },
+        "config_entry_id": {
+          "name": "Conta",
+          "description": "Que conta Real-Debrid usar. Opcional quando só existe uma."
+        }
+      }
+    },
+    "delete_torrent": {
+      "name": "Apagar torrent",
+      "description": "Remove um torrent do Real-Debrid. Não pode ser desfeito.",
+      "fields": {
+        "torrent_id": {
+          "name": "Id do torrent",
+          "description": "O id do torrent."
+        },
+        "config_entry_id": {
+          "name": "Conta",
+          "description": "Que conta Real-Debrid usar. Opcional quando só existe uma."
+        }
+      }
+    },
+    "delete_download": {
+      "name": "Apagar transferência",
+      "description": "Remove uma ligação da lista de transferências do Real-Debrid. Não pode ser desfeito.",
+      "fields": {
+        "download_id": {
+          "name": "Id da transferência",
+          "description": "O id da transferência."
+        },
+        "config_entry_id": {
+          "name": "Conta",
+          "description": "Que conta Real-Debrid usar. Opcional quando só existe uma."
+        }
+      }
+    }
+  },
+  "issues": {
+    "premium_expiring": {
+      "title": "O premium do Real-Debrid expira em breve",
+      "description": "O premium de {username} termina dentro de cerca de {days} dias. Renove em {url}."
+    }
+  }
+}
