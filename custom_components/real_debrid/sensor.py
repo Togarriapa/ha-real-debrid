@@ -74,5 +74,8 @@ class RealDebridSensor(RealDebridEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
         if self.entity_description.key == "active_torrents":
-            return {"limit": self.coordinator.data["torrents_limit"]}
+            return {
+                "limit": self.coordinator.data["torrents_limit"],
+                "torrents": self.coordinator.data["torrent_list"],
+            }
         return None

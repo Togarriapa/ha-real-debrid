@@ -1,0 +1,26 @@
+add_magnet:
+  fields:
+    magnet:
+      required: true
+      example: "magnet:?xt=urn:btih:..."
+      selector:
+        text:
+    select_all:
+      default: true
+      selector:
+        boolean:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: real_debrid
+unrestrict_link:
+  fields:
+    link:
+      required: true
+      example: "https://example.com/file"
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: real_debrid

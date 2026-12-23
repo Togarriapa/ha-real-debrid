@@ -34,6 +34,31 @@
     },
     "button": {
       "convert_points": { "name": "Convert points" }
+    },
+    "event": {
+      "torrent": {
+        "name": "Torrent",
+        "state_attributes": { "event_type": { "state": { "finished": "Finished", "failed": "Failed" } } }
+      }
+    }
+  },
+  "services": {
+    "add_magnet": {
+      "name": "Add magnet",
+      "description": "Add a magnet link to Real-Debrid. Returns the torrent id and uri.",
+      "fields": {
+        "magnet": { "name": "Magnet link", "description": "The magnet link." },
+        "select_all": { "name": "Select all files", "description": "Select all files so the download starts." },
+        "config_entry_id": { "name": "Account", "description": "Which Real-Debrid account. Optional when only one is set up." }
+      }
+    },
+    "unrestrict_link": {
+      "name": "Unrestrict link",
+      "description": "Turn a hoster link into a direct download link.",
+      "fields": {
+        "link": { "name": "Link", "description": "The hoster link." },
+        "config_entry_id": { "name": "Account", "description": "Which Real-Debrid account. Optional when only one is set up." }
+      }
     }
   }
 }
