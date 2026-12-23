@@ -5,6 +5,8 @@
   <img src="https://raw.githubusercontent.com/Togarriapa/ha-real-debrid/main/custom_components/real_debrid/brand/logo.png" alt="Real-Debrid logo" height="96">
 </picture>
 
+[![Add to my Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Togarriapa&repository=ha-real-debrid&category=integration)
+
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-togarriapa-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/togarriapa)
 
 Unofficial custom integration that shows your [Real-Debrid](https://real-debrid.com) account in Home Assistant. One device, `Real-Debrid <username>`, with:
@@ -62,7 +64,7 @@ data:
 
 ## Install
 
-**HACS:** add `https://github.com/Togarriapa/ha-real-debrid` as a custom repository (type *Integration*), install **Real-Debrid**, restart Home Assistant.
+**HACS:** click **Add to my Home Assistant** above (or add `https://github.com/Togarriapa/ha-real-debrid` as a custom repository, type *Integration*), install **Real-Debrid**, restart Home Assistant.
 
 **By hand:** copy `custom_components/real_debrid` into your Home Assistant `config/custom_components/` folder and restart.
 
