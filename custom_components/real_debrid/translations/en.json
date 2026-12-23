@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Real-Debrid",
+        "description": "Get your private API token at https://real-debrid.com/apitoken (sign in first) and paste it here.",
+        "data": { "api_token": "Private API token" }
+      },
+      "reauth_confirm": {
+        "title": "Real-Debrid token rejected",
+        "description": "Real-Debrid no longer accepts the saved API token. Paste the current one from https://real-debrid.com/apitoken.",
+        "data": { "api_token": "Private API token" }
+      }
+    },
+    "error": {
+      "invalid_auth": "Real-Debrid did not accept that API token.",
+      "cannot_connect": "Could not reach api.real-debrid.com."
+    },
+    "abort": {
+      "already_configured": "This Real-Debrid account is already set up.",
+      "wrong_account": "That token belongs to a different Real-Debrid account.",
+      "reauth_successful": "Token updated."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "premium": { "name": "Premium" }
+    },
+    "sensor": {
+      "premium_expiration": { "name": "Premium expiration" },
+      "premium_days_left": { "name": "Premium days left" },
+      "fidelity_points": { "name": "Fidelity points" },
+      "active_torrents": { "name": "Active torrents" }
+    },
+    "button": {
+      "convert_points": { "name": "Convert points" }
+    }
+  }
+}

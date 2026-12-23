@@ -1,0 +1,12 @@
+{
+  "domain": "real_debrid",
+  "name": "Real-Debrid",
+  "codeowners": ["@Togarriapa"],
+  "config_flow": true,
+  "documentation": "https://github.com/Togarriapa/ha-real-debrid",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Togarriapa/ha-real-debrid/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
