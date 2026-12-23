@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import voluptuous as vol
 
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 import homeassistant.helpers.config_validation as cv
@@ -15,7 +16,7 @@ CONF_ENTRY = "config_entry_id"
 
 
 def _coordinator(hass: HomeAssistant, call: ServiceCall):
-    entries = hass.config_entries.async_loaded_entries(DOMAIN)
+    entries = [e for e in hass.config_entries.async_entries(DOMAIN) if e.state is ConfigEntryState.LOADED]
     if entry_id := call.data.get(CONF_ENTRY):
         entries = [e for e in entries if e.entry_id == entry_id]
     if len(entries) != 1:

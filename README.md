@@ -1,5 +1,7 @@
 # Real-Debrid for Home Assistant
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-togarriapa-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/togarriapa)
+
 Unofficial custom integration that shows your [Real-Debrid](https://real-debrid.com) account in Home Assistant. One device, `Real-Debrid <username>`, with:
 
 | Entity | What it shows |
@@ -45,3 +47,11 @@ python tests/test_api.py
 ```
 
 Checks the client offline against a tiny fake server (needs `aiohttp`).
+
+## Support
+
+If this integration saves you time, you can [buy me a coffee](https://buymeacoffee.com/togarriapa). Thank you!
+
+## License
+
+MIT, see [LICENSE](LICENSE).
